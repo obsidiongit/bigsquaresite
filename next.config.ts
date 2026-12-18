@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   // .mdx joins the module graph so content/blog/*.mdx can be imported
   // (app/(marketing)/blog/[slug]/page.tsx). No MDX file is a route.
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  // Instagram link: bigsquaremarketing.com/ig opens the book-a-call page on
+  // go-pages (repo obsidiongit/go-pages). Temporary (307) so it can be
+  // repointed without browsers caching it. Query strings (UTMs) pass through.
+  async redirects() {
+    return [{ source: "/ig", destination: "https://go.bigsquaremarketing.com/ig", permanent: false }];
+  },
 };
 
 /* MDX wiring (Pane A, 2026-08-30). Plugins are named as STRINGS: the
